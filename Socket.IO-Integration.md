@@ -1,5 +1,5 @@
 Below is a small example of how Socket.IO can be used as a transport for Select2
-  
+```  
     $(".tagSelect").select2({
         initSelection: function() {
             return  [{id: 0, text: 'story'},{id: 1, text: 'bug'},{id: 2, text: 'task'}];
@@ -37,3 +37,4 @@ Below is a small example of how Socket.IO can be used as a transport for Select2
             }
         }
     });
+```
