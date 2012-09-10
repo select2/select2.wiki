@@ -1,6 +1,7 @@
 PHP example reposted from the Select2 discussion board.
 
 ```
+<?php
 /* add your db connector in bootstrap.php */
 require 'bootstrap.php';
 
