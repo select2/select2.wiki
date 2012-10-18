@@ -8,7 +8,13 @@ Pasted code for posterity:
 
 Markup
 ------
-```
+```html
+<h1>Single input[type=hidden]</h1>
+<input type="hidden" data-bind="value: inputSingleState, select2: { allowClear: true, data: { results: states }, placeholder: 'Select a state' }, lookupKey: 'id'" style="width: 300px">
+<div>
+    Selected: <span data-bind="text: inputSingleState"></span>
+</div>
+
 <h1>Single select</h1>
 <select data-bind="options: states, optionsValue: 'id', optionsText: 'text', value: selectSingleState" style="width: 150px"></select>
 <select data-bind="options: states, optionsValue: 'id', optionsText: 'text', value: selectSingleState, select2: { }" style="width: 150px"></select>
@@ -43,10 +49,19 @@ Markup
 
 JavaScript
 ----------
-```
+```js
 ko.bindingHandlers.select2 = {
-    init: function(element, valueAccessor) {
-        $(element).select2(valueAccessor());
+    init: function(element, valueAccessor, allBindingsAccessor) {
+        var obj = valueAccessor(),
+            allBindings = allBindingsAccessor(),
+            lookupKey = allBindings.lookupKey;
+        $(element).select2(obj);
+        if (lookupKey) {
+            var value = ko.utils.unwrapObservable(allBindings.value);
+            $(element).select2('data', ko.utils.arrayFirst(obj.data.results, function(item) {
+                return item[lookupKey] === value;
+            }));
+        }
 
         ko.utils.domNodeDisposal.addDisposeCallback(element, function() {
             $(element).select2('destroy');
@@ -116,6 +131,8 @@ var ViewModel = function () {
         { id: "WY", text: "Wyoming" }
     ];
 
+    this.inputSingleState = ko.observable("NM");
+
     this.selectSingleState = ko.observable();
 
     this.selectMultipleStates = ko.observableArray(["AK", "CO"]);
@@ -155,4 +172,4 @@ var ViewModel = function () {
 };
 
 ko.applyBindings(new ViewModel());
-​```
+```
