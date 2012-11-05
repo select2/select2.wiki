@@ -1,4 +1,5 @@
-** Work in progress**
+
+** Work in progress** 
 
 # Example with multiple select with remote data
 ## Customize your jquery.jqGrid-4.4.1.js
@@ -88,7 +89,9 @@ for example your hiden input will have `value="CA,MA"` and will display in the g
 instaed of 
 `x California` `x Massachusetts`
 
+Discussion opened at https://github.com/ivaynberg/select2/issues/555
+
 ## How it looks
 
 [
-![In situ](http://pix.toile-libre.org/upload/img/1352128664.png)](http://pix.toile-libre.org/upload/original/1352128664.png)
+![In situ: select2 with jqGrid](http://pix.toile-libre.org/upload/img/1352128664.png)](http://pix.toile-libre.org/upload/original/1352128664.png)
