@@ -82,7 +82,7 @@ This function will be called every time a page/scroll is performed. Note `initSe
 	        }
 	    });
 
-**TODO **this code no yet working: it will display id from the original input, but not the text
+**TODO ** this code no yet working: it will display id from the original input, but not the text
 for example your hiden input will have `value="CA,MA"` and will display in the generated select2:
 `x CA` `x MA` 
 instaed of 
