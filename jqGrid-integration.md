@@ -1,4 +1,3 @@
-
 ** Work in progress** 
 
 # Example with multiple select with remote data
@@ -18,9 +17,9 @@ Before `$.fn.fmatter.link = function(cellval, opts) {` close to line 5115, add t
 	};
 
 ### Add a formatter for edit
- (**TODO**)
+ ( **TODO** )
 ## jqGrid settings
-In your page.html where you set jqGrid, be aware to have the `colModel` the new formatter and the `loadComplete` function name to call to build select2:
+In your page.html where you set jqGrid, be aware to have in the `colModel` the new formatter and the `loadComplete` function to call to build select2:
 
     $(function() {
 	  $("#list").jqGrid({
@@ -41,11 +40,12 @@ In your page.html where you set jqGrid, be aware to have the `colModel` the new 
     (...)
 
 ## Select2 init
+
 This function will be called every time a page/scroll is performed. Note `initSelection`
 
     function doSelect2(){
 	    $('.select2remotemultiple').select2({
-			minimumInputLength: 1,
+		minimumInputLength: 1,
 	        placeholder: 'No MOA',
 	        width: 100,
 	        hright: 24,
