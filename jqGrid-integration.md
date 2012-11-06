@@ -67,29 +67,14 @@ This function will be called every time a page/scroll is performed. Note `initSe
 	        },
 	        initSelection: function(element, callback) {
 	        	return $.getJSON("inc/ajax/ajax_user.php?q=" + (element.val()), null, function(data) {
-	        		if ($.isFunction(callback)) {
-	        			var data = [];
-	        	        $(element.val().split(",")).each(function () {
-		        	        alert(this);
-	        	            data.push({id: this, text: this});
-	        	        });
-		        		
-	        			return callback(data);
-	        		}
+    // the remote script will return something like [{id: "CA", text: "California"},{id:"MA", text: "Massachusetts"}] without the result key
+	        		return callback(data);
 				});
-	        	 /*var data = [{id: "CA", text: "California"},{id:"MA", text: "Massachusetts"}];
-		           
+	        	 /* testing
+                        var data = [{id: "CA", text: "California"},{id:"MA", text: "Massachusetts"}];
 		            return callback(data);*/
 	        }
 	    });
-
-**TODO ** this code no yet working: it will display id from the original input, but not the text
-for example your hiden input will have `value="CA,MA"` and will display in the generated select2:
-`x CA` `x MA` 
-instaed of 
-`x California` `x Massachusetts`
-
-Discussion opened at https://github.com/ivaynberg/select2/issues/555
 
 ## How it looks
 
