@@ -5,3 +5,5 @@ Welcome to the select2 wiki!
 [Socket.IO Integration](https://github.com/ivaynberg/select2/wiki/Socket.IO-Integration)
 
 [PHP Example](https://github.com/ivaynberg/select2/wiki/PHP-Example)
+
+[.Net MVC Example] (https://github.com/ivaynberg/select2/wiki/.Net-MVC-Example)
