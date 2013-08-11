@@ -2,7 +2,7 @@ Example integration with Knockout.js
 
 Mailing list thread: https://groups.google.com/forum/?fromgroups#!topic/select2/L4Alk72y3KQ
 
-JSFiddle: http://jsfiddle.net/drosen/6XvqX/
+JSFiddle: http://jsfiddle.net/anasnakawa/6XvqX/381/
 
 Pasted code for posterity:
 
