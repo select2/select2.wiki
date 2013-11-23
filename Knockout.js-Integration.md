@@ -72,6 +72,25 @@ ko.bindingHandlers.select2 = {
     }
 };
 
+var update = function (element) {
+    var el = $(element);
+    if (el.data('select2')) {
+        el.trigger('change');
+    }        
+}
+var updateOptions = ko.bindingHandlers['options']['update'];
+ko.bindingHandlers['options']['update'] = function (element) {
+    var r = updateOptions.apply(null, arguments);
+    update(element);
+    return r;
+};
+var updateSelectedOptions = ko.bindingHandlers['selectedOptions']['update'];
+ko.bindingHandlers['selectedOptions']['update'] = function (element) {
+    var r = updateSelectedOptions.apply(null, arguments);
+    update(element);
+    return r;
+};
+
 var StateItem = function(state) {
     this.state = ko.observable(state);
 };
