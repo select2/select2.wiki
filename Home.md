@@ -9,3 +9,4 @@ Welcome to the select2 wiki!
 [.Net MVC Example] (https://github.com/ivaynberg/select2/wiki/.Net-MVC-Example)
 
 [MeteorJS Example]( https://jquery-select2.meteor.com )
+  * [ jquery-select2 on AtmosphereJS ](https://atmospherejs.com/package/jquery-select2)
