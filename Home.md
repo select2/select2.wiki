@@ -7,3 +7,5 @@ Welcome to the select2 wiki!
 [PHP Example](https://github.com/ivaynberg/select2/wiki/PHP-Example)
 
 [.Net MVC Example] (https://github.com/ivaynberg/select2/wiki/.Net-MVC-Example)
+
+[MeteorJS Example]( https://jquery-select2.meteor.com )
