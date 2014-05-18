@@ -1,5 +1,7 @@
 Welcome to the select2 wiki!
 
+## Framework Integrations
+
 [Knockout.js Integration](https://github.com/ivaynberg/select2/wiki/Knockout.js-Integration)
 
 [Socket.IO Integration](https://github.com/ivaynberg/select2/wiki/Socket.IO-Integration)
@@ -9,4 +11,5 @@ Welcome to the select2 wiki!
 [.Net MVC Example] (https://github.com/ivaynberg/select2/wiki/.Net-MVC-Example)
 
 [MeteorJS Example]( https://jquery-select2.meteor.com )
-  * [ jquery-select2 on AtmosphereJS ](https://atmospherejs.com/package/jquery-select2)
+
+[AtmosphereJS Example](https://atmospherejs.com/package/jquery-select2)
