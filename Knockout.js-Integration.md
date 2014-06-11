@@ -10,7 +10,6 @@ Markup
 ------
 ```html
 <div data-bind="value: selectedState, select2: { data: states, placeholder: 'Select a State', formatResult: format }" class="select2" style="width: 200px"></div>
-<div>
 Selected: <span data-bind="text: selectedState"></span>
 ```
 
