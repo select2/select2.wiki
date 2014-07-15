@@ -1,17 +1,18 @@
-`Select2 dependent selects with Coldfusion.`
+Select2 dependent selects with Coldfusion.
 
-`I have managed to get dependent selects working with ColdFusion CFC with the following code.  I don’t think it is perfect but it is working:`
-`The CFC`
-`<!--- Get location by area --->`
-    `<cffunction name="getLocationsArray" access="remote" output="no">`
+I have managed to get dependent selects working with ColdFusion CFC with the following code.  I don’t think it is perfect but it is working:
+
+The CFC
+<!--- Get location by area --->
+    <cffunction name="getLocationsArray" access="remote" output="no">
         
-        `<cfargument name="id_area" type="string" required="true">`
-        `<!--- this can be sent to get a single location when using ajax --->`
-        `<cfargument name="id_location" type="string" required="false" default="0">`
-        `<!--- this can be sent to search/filter results when using ajax --->`
-        `<cfargument name="search_term" type="string" required="false" default="">`
-        `<!--- specify the return_format --->`
-        `<cfargument name="return_format" type="string" required="false" default="">`
+        <cfargument name="id_area" type="string" required="true">
+        <!--- this can be sent to get a single location when using ajax --->
+        <cfargument name="id_location" type="string" required="false" default="0">
+        <!--- this can be sent to search/filter results when using ajax --->
+        <cfargument name="search_term" type="string" required="false" default="">
+        <!--- specify the return_format --->
+        <cfargument name="return_format" type="string" required="false" default="">
 
 
         `<cfif not isValid("integer", arguments.id_area)>`
