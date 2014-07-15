@@ -238,13 +238,14 @@ These are the form select boxes:
 ***
 Ajax:
  need to use this on the form:
-    '<input type="hidden" 
-     ame="cSearch_id_estate" 
+
+        '<input type="hidden" 
+     name="cSearch_id_estate" 
      id="cSearch_id_estate" 
      value="<cfoutput>#SESSION.cSearch_id_estate#</cfoutput>" />'
 
 jQuery:
-There is an slight issue with this code... you must make sure $('#cSearch_id_country').val() is getting the selected or changed value. Maybe someone can post an update.
+There is an slight issue with this code... you must make sure $('#cSearch_id_country').val() is getting the selected or changed value from that dropdown. Maybe someone can post an update.
 
      '$('#cSearch_id_estate').select2({
 	
