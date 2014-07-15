@@ -230,3 +230,48 @@ These are the form select boxes:
     <select name="cSearch_id_location" class="dropdown" id="cSearch_id_location">
 	<option value="0" >...</option>
     </select>
+
+
+
+
+
+***
+Ajax:
+ need to use this on the form:
+    '<input type="hidden" 
+     ame="cSearch_id_estate" 
+     id="cSearch_id_estate" 
+     value="<cfoutput>#SESSION.cSearch_id_estate#</cfoutput>" />'
+
+jQuery:
+There is an slight issue with this code... you must make sure $('#cSearch_id_country').val() is getting the selected or changed value. Maybe someone can post an update.
+
+     '$('#cSearch_id_estate').select2({
+	
+	ajax: {
+		url: "/cfc/placeNames.cfc?method=getEstatesArray&returnFormat=json&return_format=select2&CRM_only=true&recOwner=<cfoutput>#REQUEST.recOwner#</cfoutput>&id_country=" + $('#cSearch_id_country').val(),
+		dataType: 'json',
+		quietMillis: 1000,
+		data: function (term) {//search term 
+			return {search_term: term};
+		},
+		results: function (result) {return { results: result.estates };}// END results
+	},// END ajax
+	initSelection: function(element, callback) {
+		var id = $(element).val();// this is the current value of the select list, maybe set from a SESSION
+		//alert(id);
+		if (id!=="") {
+			 $.ajax("/cfc/placeNames.cfc", {
+				data: {
+					method: "getEstatesArray",
+					returnFormat: "json",
+					return_format: "select2",
+					CRM_only: true,
+					recOwner: <cfoutput>#REQUEST.recOwner#</cfoutput>,
+					id_estate: id
+				},
+				dataType: "json"
+			}).done(function(result){callback( result.estates[0] );});
+		}
+	}
+    });'
