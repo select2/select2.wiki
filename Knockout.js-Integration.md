@@ -32,7 +32,12 @@ ko.bindingHandlers.select2 = {
         var allBindings = allBindingsAccessor();
 
         if ("value" in allBindings) {
-            $(el).select2("val", allBindings.value());
+            if (allBindings.select2.multiple && allBindings.value().constructor != Array) {                
+                $(el).select2("val", allBindings.value().split(","));
+            }
+            else {
+                $(el).select2("val", allBindings.value());
+            }
         } else if ("selectedOptions" in allBindings) {
             var converted = [];
             var textAccessor = function(value) { return value; };
