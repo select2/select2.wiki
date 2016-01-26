@@ -32,7 +32,7 @@ ko.bindingHandlers.select2 = {
         var allBindings = allBindingsAccessor();
 
         if ("value" in allBindings) {
-            if (allBindings.select2.multiple && allBindings.value().constructor != Array) {                
+            if ((allBindings.select2.multiple || el.multiple) && allBindings.value().constructor != Array) {                
                 $(el).select2("val", allBindings.value().split(","));
             }
             else {
