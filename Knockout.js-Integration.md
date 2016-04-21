@@ -33,10 +33,10 @@ ko.bindingHandlers.select2 = {
 
         if ("value" in allBindings) {
             if ((allBindings.select2.multiple || el.multiple) && allBindings.value().constructor != Array) {                
-                $(el).select2("val", allBindings.value().split(","));
+                $(el).val(allBindings.value().split(',')).trigger('change');
             }
             else {
-                $(el).select2("val", allBindings.value());
+                $(el).val(allBindings.value()).trigger('change');
             }
         } else if ("selectedOptions" in allBindings) {
             var converted = [];
