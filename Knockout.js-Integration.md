@@ -59,6 +59,7 @@ ko.bindingHandlers.select2 = {
             });
             $(el).select2("data", converted);
         }
+        $(el).trigger("change");
     }
 };
 
