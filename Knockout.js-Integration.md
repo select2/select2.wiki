@@ -6,12 +6,15 @@ JSBin: http://f1v.co/r/e24d52e4
 
 Pasted code for posterity:
 
-# **Markup**
-<div class="highlight highlight-text-html-basic"><pre>&lt;<span class="pl-ent">select</span> <span class="pl-e">data-bind</span>=<span class="pl-s"><span class="pl-pds">"</span>value: selectedState, select2: { data: states, placeholder: 'Select a State', allowClear: true, formatResult: format }<span class="pl-pds">"</span></span> <span class="pl-e">class</span>=<span class="pl-s"><span class="pl-pds">"</span>select2<span class="pl-pds">"</span></span> <span class="pl-e">style</span>=<span class="pl-s"><span class="pl-pds">"</span>width: 200px<span class="pl-pds">"</span></span>&gt;&lt;/<span class="pl-ent">select</span>&gt;
-Selected: &lt;<span class="pl-ent">span</span> <span class="pl-e">data-bind</span>=<span class="pl-s"><span class="pl-pds">"</span>text: selectedState<span class="pl-pds">"</span></span>&gt;&lt;/<span class="pl-ent">span</span>&gt;</pre></div>
+**# Markup**
 
+```html
+<select data-bind="value: selectedState, select2: { data: states, placeholder: 'Select a State', allowClear: true, formatResult: format }" class="select2" style="width: 200px"></select>
+Selected: <span data-bind="text: selectedState"></span>   
+```
 **# JavaScript**
 
+```JavaScript
 ko.bindingHandlers.select2 = {
     init: function(el, valueAccessor, allBindingsAccessor, viewModel) {
       ko.utils.domNodeDisposal.addDisposeCallback(el, function() {
@@ -97,3 +100,4 @@ var ViewModel = function () {
 };
 
 ko.applyBindings(new ViewModel());
+```
