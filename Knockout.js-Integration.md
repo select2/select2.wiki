@@ -12,89 +12,88 @@ Selected: &lt;<span class="pl-ent">span</span> <span class="pl-e">data-bind</spa
 
 **# JavaScript**
 
-<div class="highlight highlight-source-js"><pre><span class="pl-smi">ko</span>.<span class="pl-smi">bindingHandlers</span>.<span class="pl-smi">select2</span> <span class="pl-k">=</span> {
-    <span class="pl-en">init</span><span class="pl-k">:</span> <span class="pl-k">function</span>(<span class="pl-smi">el</span>, <span class="pl-smi">valueAccessor</span>, <span class="pl-smi">allBindingsAccessor</span>, <span class="pl-smi">viewModel</span>) {
-      <span class="pl-smi">ko</span>.<span class="pl-smi">utils</span>.<span class="pl-smi">domNodeDisposal</span>.<span class="pl-en">addDisposeCallback</span>(el, <span class="pl-k">function</span>() {
-        <span class="pl-en">$</span>(el).<span class="pl-en">select2</span>(<span class="pl-s"><span class="pl-pds">'</span>destroy<span class="pl-pds">'</span></span>);
+ko.bindingHandlers.select2 = {
+    init: function(el, valueAccessor, allBindingsAccessor, viewModel) {
+      ko.utils.domNodeDisposal.addDisposeCallback(el, function() {
+        $(el).select2('destroy');
       });
 
-      <span class="pl-k">var</span> allBindings <span class="pl-k">=</span> <span class="pl-en">allBindingsAccessor</span>(),
-          select2 <span class="pl-k">=</span> <span class="pl-smi">ko</span>.<span class="pl-smi">utils</span>.<span class="pl-en">unwrapObservable</span>(<span class="pl-smi">allBindings</span>.<span class="pl-smi">select2</span>);
+      var allBindings = allBindingsAccessor(),
+          select2 = ko.utils.unwrapObservable(allBindings.select2);
 
-      <span class="pl-en">$</span>(el).<span class="pl-en">select2</span>(select2);
+      $(el).select2(select2);
     },
-    <span class="pl-en">update</span><span class="pl-k">:</span> <span class="pl-k">function</span> (<span class="pl-smi">el</span>, <span class="pl-smi">valueAccessor</span>, <span class="pl-smi">allBindingsAccessor</span>, <span class="pl-smi">viewModel</span>) {
-        <span class="pl-k">var</span> allBindings <span class="pl-k">=</span> <span class="pl-en">allBindingsAccessor</span>();
+    update: function (el, valueAccessor, allBindingsAccessor, viewModel) {
+        var allBindings = allBindingsAccessor();
 
-        <span class="pl-k">if</span> (<span class="pl-s"><span class="pl-pds">"</span>value<span class="pl-pds">"</span></span> <span class="pl-k">in</span> allBindings) {
-            <span class="pl-k">if</span> ((<span class="pl-smi">allBindings</span>.<span class="pl-smi">select2</span>.<span class="pl-c1">multiple</span> <span class="pl-k">||</span> <span class="pl-smi">el</span>.<span class="pl-c1">multiple</span>) <span class="pl-k">&amp;&amp;</span> <span class="pl-smi">allBindings</span>.<span class="pl-c1">value</span>().<span class="pl-c1">constructor</span> <span class="pl-k">!=</span> <span class="pl-c1">Array</span>) {                
-                <span class="pl-en">$</span>(el).<span class="pl-en">val</span>(<span class="pl-smi">allBindings</span>.<span class="pl-c1">value</span>().<span class="pl-c1">split</span>(<span class="pl-s"><span class="pl-pds">'</span>,<span class="pl-pds">'</span></span>)).<span class="pl-en">trigger</span>(<span class="pl-s"><span class="pl-pds">'</span>change<span class="pl-pds">'</span></span>);
+        if ("value" in allBindings) {
+            if ((allBindings.select2.multiple || el.multiple) && allBindings.value().constructor != Array) {                
+                $(el).val(allBindings.value().split(',')).trigger('change');
             }
-            <span class="pl-k">else</span> {
-                <span class="pl-en">$</span>(el).<span class="pl-en">val</span>(<span class="pl-smi">allBindings</span>.<span class="pl-c1">value</span>()).<span class="pl-en">trigger</span>(<span class="pl-s"><span class="pl-pds">'</span>change<span class="pl-pds">'</span></span>);
+            else {
+                $(el).val(allBindings.value()).trigger('change');
             }
-        } <span class="pl-k">else</span> <span class="pl-k">if</span> (<span class="pl-s"><span class="pl-pds">"</span>selectedOptions<span class="pl-pds">"</span></span> <span class="pl-k">in</span> allBindings) {
-            <span class="pl-k">var</span> converted <span class="pl-k">=</span> [];
-            <span class="pl-k">var</span> <span class="pl-en">textAccessor</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">value</span>) { <span class="pl-k">return</span> value; };
-            <span class="pl-k">if</span> (<span class="pl-s"><span class="pl-pds">"</span>optionsText<span class="pl-pds">"</span></span> <span class="pl-k">in</span> allBindings) {
-                <span class="pl-en">textAccessor</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">value</span>) {
-                    <span class="pl-k">var</span> <span class="pl-en">valueAccessor</span> <span class="pl-k">=</span> <span class="pl-k">function</span> (<span class="pl-smi">item</span>) { <span class="pl-k">return</span> item; }
-                    <span class="pl-k">if</span> (<span class="pl-s"><span class="pl-pds">"</span>optionsValue<span class="pl-pds">"</span></span> <span class="pl-k">in</span> allBindings) {
-                        <span class="pl-en">valueAccessor</span> <span class="pl-k">=</span> <span class="pl-k">function</span> (<span class="pl-smi">item</span>) { <span class="pl-k">return</span> item[<span class="pl-smi">allBindings</span>.<span class="pl-smi">optionsValue</span>]; }
+        } else if ("selectedOptions" in allBindings) {
+            var converted = [];
+            var textAccessor = function(value) { return value; };
+            if ("optionsText" in allBindings) {
+                textAccessor = function(value) {
+                    var valueAccessor = function (item) { return item; }
+                    if ("optionsValue" in allBindings) {
+                        valueAccessor = function (item) { return item[allBindings.optionsValue]; }
                     }
-                    <span class="pl-k">var</span> items <span class="pl-k">=</span> <span class="pl-smi">$</span>.<span class="pl-en">grep</span>(<span class="pl-smi">allBindings</span>.<span class="pl-c1">options</span>(), <span class="pl-k">function</span> (<span class="pl-smi">e</span>) { <span class="pl-k">return</span> <span class="pl-en">valueAccessor</span>(e) <span class="pl-k">==</span> value});
-                    <span class="pl-k">if</span> (<span class="pl-smi">items</span>.<span class="pl-c1">length</span> <span class="pl-k">==</span> <span class="pl-c1">0</span> <span class="pl-k">||</span> <span class="pl-smi">items</span>.<span class="pl-c1">length</span> <span class="pl-k">&gt;</span> <span class="pl-c1">1</span>) {
-                        <span class="pl-k">return</span> <span class="pl-s"><span class="pl-pds">"</span>UNKNOWN<span class="pl-pds">"</span></span>;
+                    var items = $.grep(allBindings.options(), function (e) { return valueAccessor(e) == value});
+                    if (items.length == 0 || items.length > 1) {
+                        return "UNKNOWN";
                     }
-                    <span class="pl-k">return</span> items[<span class="pl-c1">0</span>][<span class="pl-smi">allBindings</span>.<span class="pl-smi">optionsText</span>];
+                    return items[0][allBindings.optionsText];
                 }
             }
-            <span class="pl-smi">$</span>.<span class="pl-en">each</span>(<span class="pl-smi">allBindings</span>.<span class="pl-en">selectedOptions</span>(), <span class="pl-k">function</span> (<span class="pl-smi">key</span>, <span class="pl-smi">value</span>) {
-                <span class="pl-smi">converted</span>.<span class="pl-c1">push</span>({id<span class="pl-k">:</span> value, text<span class="pl-k">:</span> <span class="pl-en">textAccessor</span>(value)});
+            $.each(allBindings.selectedOptions(), function (key, value) {
+                converted.push({id: value, text: textAccessor(value)});
             });
-            <span class="pl-en">$</span>(el).<span class="pl-en">select2</span>(<span class="pl-s"><span class="pl-pds">"</span>data<span class="pl-pds">"</span></span>, converted);
+            $(el).select2("data", converted);
         }
-        <span class="pl-en">$</span>(el).<span class="pl-en">trigger</span>(<span class="pl-s"><span class="pl-pds">"</span>change<span class="pl-pds">"</span></span>);
+        $(el).trigger("change");
     }
 };
 
-<span class="pl-k">function</span> <span class="pl-en">format</span>(<span class="pl-smi">state</span>) {
-    <span class="pl-k">var</span> originalOption <span class="pl-k">=</span> <span class="pl-smi">state</span>.<span class="pl-smi">element</span>;
-    <span class="pl-k">return</span> <span class="pl-smi">state</span>.<span class="pl-c1">text</span>.<span class="pl-c1">toUpperCase</span>();
+function format(state) {
+    var originalOption = state.element;
+    return state.text.toUpperCase();
 }
 
-<span class="pl-k">function</span> <span class="pl-en">State</span>(<span class="pl-smi">id</span>, <span class="pl-smi">text</span>, <span class="pl-smi">children</span>, <span class="pl-smi">disabled</span>) {
-  <span class="pl-c1">this</span>.<span class="pl-c1">id</span> <span class="pl-k">=</span> id;
-  <span class="pl-c1">this</span>.<span class="pl-c1">text</span> <span class="pl-k">=</span> text;
-  <span class="pl-c1">this</span>.<span class="pl-c1">disabled</span> <span class="pl-k">=</span> disabled <span class="pl-k">||</span> <span class="pl-c1">false</span>;
-  <span class="pl-c1">this</span>.<span class="pl-smi">children</span> <span class="pl-k">=</span> children;
+function State(id, text, children, disabled) {
+  this.id = id;
+  this.text = text;
+  this.disabled = disabled || false;
+  this.children = children;
 }
-<span class="pl-k">function</span> <span class="pl-en">City</span>(<span class="pl-smi">id</span>,<span class="pl-smi">text</span>,<span class="pl-smi">children</span>,<span class="pl-smi">disabled</span>) {
-  <span class="pl-c1">this</span>.<span class="pl-c1">id</span> <span class="pl-k">=</span> id;
-  <span class="pl-c1">this</span>.<span class="pl-c1">text</span> <span class="pl-k">=</span> text;
-  <span class="pl-c1">this</span>.<span class="pl-c1">disabled</span> <span class="pl-k">=</span> disabled <span class="pl-k">||</span> <span class="pl-c1">false</span>;
-  <span class="pl-c1">this</span>.<span class="pl-smi">children</span> <span class="pl-k">=</span> children;
+function City(id,text,children,disabled) {
+  this.id = id;
+  this.text = text;
+  this.disabled = disabled || false;
+  this.children = children;
 }
 
-<span class="pl-smi">State</span>.<span class="pl-c1">prototype</span>.<span class="pl-smi">toString</span> <span class="pl-k">=</span> <span class="pl-smi">City</span>.<span class="pl-c1">prototype</span>.<span class="pl-en">toString</span> <span class="pl-k">=</span><span class="pl-k">function</span>() {
-  <span class="pl-k">return</span> <span class="pl-c1">this</span>.<span class="pl-c1">text</span> <span class="pl-k">+</span> <span class="pl-s"><span class="pl-pds">"</span>(<span class="pl-pds">"</span></span> <span class="pl-k">+</span> <span class="pl-c1">this</span>.<span class="pl-c1">id</span> <span class="pl-k">+</span> <span class="pl-s"><span class="pl-pds">"</span>)<span class="pl-pds">"</span></span>;
+State.prototype.toString = City.prototype.toString =function() {
+  return this.text + "(" + this.id + ")";
 };
 
-<span class="pl-k">var</span> <span class="pl-en">ViewModel</span> <span class="pl-k">=</span> <span class="pl-k">function</span> () {
+var ViewModel = function () {
   
-    <span class="pl-c1">this</span>.<span class="pl-smi">states</span> <span class="pl-k">=</span> [
-      <span class="pl-k">new</span> <span class="pl-en">State</span>(<span class="pl-s"><span class="pl-pds">"</span>AL<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Alabama<span class="pl-pds">"</span></span>,[],<span class="pl-c1">true</span>),
-      <span class="pl-k">new</span> <span class="pl-en">State</span>(<span class="pl-s"><span class="pl-pds">"</span>AK<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Alaska<span class="pl-pds">"</span></span>, [ <span class="pl-k">new</span> <span class="pl-en">City</span>(<span class="pl-s"><span class="pl-pds">"</span>JU<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Juneau<span class="pl-pds">"</span></span>)]),
-      <span class="pl-k">new</span> <span class="pl-en">State</span>(<span class="pl-s"><span class="pl-pds">"</span>AZ<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Arizona<span class="pl-pds">"</span></span>),
-      <span class="pl-c">/* ... */</span>
-      <span class="pl-k">new</span> <span class="pl-en">State</span>(<span class="pl-s"><span class="pl-pds">"</span>WV<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>West Virginia<span class="pl-pds">"</span></span>),
-      <span class="pl-k">new</span> <span class="pl-en">State</span>(<span class="pl-s"><span class="pl-pds">"</span>WI<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Wisconsin<span class="pl-pds">"</span></span>),
-      <span class="pl-k">new</span> <span class="pl-en">State</span>(<span class="pl-s"><span class="pl-pds">"</span>WY<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>Wyoming<span class="pl-pds">"</span></span>)
+    this.states = [
+      new State("AL", "Alabama",[],true),
+      new State("AK", "Alaska", [ new City("JU", "Juneau")]),
+      new State("AZ", "Arizona"),
+      /* ... */
+      new State("WV", "West Virginia"),
+      new State("WI", "Wisconsin"),
+      new State("WY", "Wyoming")
     ];
   
-     <span class="pl-c1">this</span>.<span class="pl-smi">selectedState</span> <span class="pl-k">=</span> <span class="pl-smi">ko</span>.<span class="pl-en">observable</span>(<span class="pl-s"><span class="pl-pds">"</span>(none)<span class="pl-pds">"</span></span>);
+     this.selectedState = ko.observable("(none)");
 
 };
 
-<span class="pl-smi">ko</span>.<span class="pl-en">applyBindings</span>(<span class="pl-k">new</span> <span class="pl-en">ViewModel</span>());
-</pre></div>
+ko.applyBindings(new ViewModel());
