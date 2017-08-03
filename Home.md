@@ -6,7 +6,7 @@
 
 [PHP](https://github.com/ivaynberg/select2/wiki/PHP-Example)
 
-[.Net MVC] (https://github.com/ivaynberg/select2/wiki/.Net-MVC-Example)
+[.Net MVC](https://github.com/ivaynberg/select2/wiki/.Net-MVC-Example)
 
 [MeteorJS]( https://jquery-select2.meteor.com )
 
